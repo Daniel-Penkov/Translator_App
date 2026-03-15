@@ -137,21 +137,23 @@ export default function Translator() {
         </div>
       )}
 
-      {/* Result */}
-      {result && (
-        <div className="mt-4">
+      {/* Result live region — always in DOM so screen readers register it */}
+      <div
+        aria-live="polite"
+        lang={resultLang}
+        className={result ? 'mt-4' : 'sr-only'}
+      >
+        {result && (
           <div className="text-xs font-bold uppercase tracking-wide text-blue-900 dark:text-blue-300 mb-1.5">
             Translation
           </div>
-          <div
-            aria-live="polite"
-            lang={resultLang}
-            className="rounded-xl border-2 border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-slate-900 p-3 text-sm text-blue-900 dark:text-blue-200"
-          >
-            {result}
-          </div>
+        )}
+        <div
+          className={result ? 'rounded-xl border-2 border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-slate-900 p-3 text-sm text-blue-900 dark:text-blue-200' : ''}
+        >
+          {result}
         </div>
-      )}
+      </div>
     </div>
   );
 }
