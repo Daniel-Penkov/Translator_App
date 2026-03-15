@@ -9,23 +9,23 @@ describe('Translator component', () => {
     jest.clearAllMocks();
   });
 
-  it('renders input, direction toggle, and translate button', () => {
+  it('renders input, swap button, and translate button', () => {
     render(<Translator />);
     expect(screen.getByPlaceholderText(/enter text/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /en → es/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /swap languages/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /translate/i })).toBeInTheDocument();
   });
 
-  it('toggles direction label and clears input when direction button is clicked', async () => {
+  it('swaps language direction and clears input when swap button is clicked', async () => {
     render(<Translator />);
-    const input = screen.getByPlaceholderText(/enter text/i);
+    const input = screen.getByPlaceholderText(/enter text in english/i);
     await userEvent.type(input, 'Hello');
     expect(input).toHaveValue('Hello');
 
-    await userEvent.click(screen.getByRole('button', { name: /en → es/i }));
+    await userEvent.click(screen.getByRole('button', { name: /swap languages/i }));
 
-    expect(screen.getByRole('button', { name: /es → en/i })).toBeInTheDocument();
-    expect(input).toHaveValue('');
+    expect(screen.getByPlaceholderText(/enter text in spanish/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/enter text in spanish/i)).toHaveValue('');
   });
 
   it('shows translated text after successful translation', async () => {
