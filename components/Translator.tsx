@@ -140,7 +140,7 @@ export default function Translator() {
       {/* Result live region — always in DOM so screen readers register it */}
       <div
         aria-live="polite"
-        lang={resultLang}
+        lang={result ? resultLang : undefined}
         className={result ? 'mt-4' : 'sr-only'}
       >
         {result && (
